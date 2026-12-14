@@ -38,11 +38,11 @@ footer{background:var(--ink);color:#e8e4f5;font-size:14px;padding:26px 22px;text
 <header><small>INGLÉS AL DORMIR</small><br><span class="kicker">Regalo gratis · 25 frases</span><h1>25 frases en inglés para tu próximo viaje</h1><p>Un audio de 7 minutos y una página de texto.</p><img src="luna.jpg" alt="Una luna dormida con un globo de diálogo que dice Hi"></header>
 <main class="wrap"><h2>Una escena que quizá conoces</h2><p>Ya tienes el pasaporte, el cargador y el suéter por si hace frío.</p><p>Lo único que no tienes listo es qué vas a decir cuando llegues.</p><p>Y el mostrador no se va a poner a esperar.</p>
 <h2>Lo que hay dentro</h2><ul><li><b>25 frases para viajar</b>, como «Where is the restroom?», «Do you take cards?» y «I need help».</li><li><b>Un audio de 7 minutos y 38 segundos:</b> inglés, español, inglés, y una pausa para que la digas tú.</li><li><b>Una página de texto</b> con las 25 frases, su traducción y cómo suenan escritas en español.</li></ul>
-<form id="f" data-word="VIAJE" data-endpoint="[ENDPOINT_BREVO_VIAJE]"><h2 style="margin-top:.6em">¿A qué correo te lo enviamos?</h2>
+<form id="f" data-word="VIAJE" data-endpoint="https://7f2bed58.sibforms.com/serve/MUIFACNmaVYF0fVmjes_H5Tkogau5jCboNgRiqLuyqhSl_lx0BdCGyIsEC8o9MdV-Mq7pzgTtSbuJ_7ZJM1N9yy7THj5zavdgOyo9c2ImVPCP_LmMJKDABi8swFT-JKQZ8ZITTrOr6GCHiZmdtBem8DUgZpjoM7vclFiPfphpsLflLxLpKYCOAuaWTH-v48DNffzIz0YDZAH-c5zkA==" action="https://7f2bed58.sibforms.com/serve/MUIFACNmaVYF0fVmjes_H5Tkogau5jCboNgRiqLuyqhSl_lx0BdCGyIsEC8o9MdV-Mq7pzgTtSbuJ_7ZJM1N9yy7THj5zavdgOyo9c2ImVPCP_LmMJKDABi8swFT-JKQZ8ZITTrOr6GCHiZmdtBem8DUgZpjoM7vclFiPfphpsLflLxLpKYCOAuaWTH-v48DNffzIz0YDZAH-c5zkA==" method="post"><h2 style="margin-top:.6em">Escribe tu correo y recibe tu regalo</h2>
 <input type="email" name="EMAIL" required placeholder="tu@correo.com" autocomplete="email" aria-label="Tu correo">
 <label class="c"><input type="checkbox" id="ok"> Acepto recibir tus 25 frases de viaje y los correos de Inglés al Dormir. Puedo darme de baja cuando quiera.</label>
 <button class="btn" id="b" type="submit" disabled>Quiero mis 25 frases</button>
-<p class="hint">Escribe tu correo, marca la casilla y recibirás el enlace en unos minutos. Si no llega, mira en spam o promociones.</p>
+<p class="hint">Escribe tu correo y marca la casilla: tu regalo se abre al momento en esta pantalla.</p>
 <p class="hint">Te escribimos desde <a href="mailto:inglesaldormir@nacremedia.com">inglesaldormir@nacremedia.com</a>.</p><div class="msg" id="m"></div></form>
 <div class="box"><p><b>Y después del regalo:</b> en los siguientes correos te contamos, sin prisa, cómo es «Tus primeras 1,000 frases»: 34 lecciones con audios para estudiar y para la cama. El regalo es tuyo aunque no compres nada.</p></div></main>
 <footer>Inglés al Dormir · Frases en inglés para hispanohablantes<br>Las voces y las ilustraciones de Inglés al Dormir están generadas por computadora.<br>Música del audio para dormir: «Relaxing Piano Music» de Kevin MacLeod (incompetech.com), licencia Creative Commons Atribución 4.0 (CC BY 4.0).<br><a href="privacidad.html">Aviso de privacidad</a> · <a href="privacidad.html#aviso-legal">Aviso legal y condiciones</a> · <a href="privacidad.html#baja">Darme de baja</a></footer><script>
@@ -50,7 +50,7 @@ footer{background:var(--ink);color:#e8e4f5;font-size:14px;padding:26px 22px;text
 var ENDPOINT=f.getAttribute("data-endpoint"),WORD=f.getAttribute("data-word");
 c.addEventListener("change",function(){b.disabled=!c.checked});
 f.addEventListener("submit",function(e){e.preventDefault();if(!c.checked)return;b.disabled=true;
-var go=function(){location.href="oferta-pack.html?guia="+encodeURIComponent(WORD)};
+var go=function(){location.href="regalo-"+WORD.toLowerCase()+".html"};
 if(ENDPOINT.indexOf("[")===0){m.style.display="block";m.textContent="Las inscripciones abren muy pronto. Vuelve en unos días.";b.disabled=false;return}
 var d=new URLSearchParams();d.set("EMAIL",f.EMAIL.value);d.set("email_address_check","");d.set("locale","es");d.set("html_type","simple");
 fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:d}).then(go,go)});})();

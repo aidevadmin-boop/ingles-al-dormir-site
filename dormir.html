@@ -38,11 +38,11 @@ footer{background:var(--ink);color:#e8e4f5;font-size:14px;padding:26px 22px;text
 <header><small>INGLÉS AL DORMIR</small><br><span class="kicker">Regalo gratis · lección 1</span><h1>Tu primera lección de inglés, para esta noche</h1><p>Dos audios: uno para estudiar y otro para la cama.</p><img src="luna.jpg" alt="Una luna dormida con un globo de diálogo que dice Hi"></header>
 <main class="wrap"><h2>Una escena que quizá conoces</h2><p>Son las once. Ya te lavaste los dientes y apagaste la luz de la sala.</p><p>Tienes el celular en la mano y piensas: «Mañana empiezo con el inglés».</p><p>Mañana, otra vez. Así llevas meses.</p>
 <h2>Lo que hay dentro</h2><ul><li><b>Un audio de estudio de casi 9 minutos.</b> Oyes cada frase en inglés, en español y otra vez en inglés. En la pausa, la dices en voz alta.</li><li><b>Un audio para la cama de 75 minutos.</b> Empieza con 30 minutos de música tranquila y después repite, muy bajito, las mismas frases en inglés.</li><li><b>La lección 1, «Saludos y presentaciones»:</b> 30 frases como «Hi, how are you?» y «Nice to meet you», con su traducción y cómo suenan escritas en español.</li></ul>
-<form id="f" data-word="DORMIR" data-endpoint="[ENDPOINT_BREVO_DORMIR]"><h2 style="margin-top:.6em">¿A qué correo te lo enviamos?</h2>
+<form id="f" data-word="DORMIR" data-endpoint="https://7f2bed58.sibforms.com/serve/MUIFAMEAk8Z2Vo2K_OWydXuqWyIhS0LPZAxGf9qHTyssQDEGs7eNdL4Aq16nkO22eGW4azre0I1jstEi5UrCG47LwKmx3whOL8RU7KKWUYcp2aW9R5Hglgj-BMoAec9PI4Sqqx0G9qhq75h7izQN1rc_2OSxTmzpKTpGNWt88UsXQh2hJsJwdNQTRKjsvTHp_WV0eJh21TjS-KeCGQ==" action="https://7f2bed58.sibforms.com/serve/MUIFAMEAk8Z2Vo2K_OWydXuqWyIhS0LPZAxGf9qHTyssQDEGs7eNdL4Aq16nkO22eGW4azre0I1jstEi5UrCG47LwKmx3whOL8RU7KKWUYcp2aW9R5Hglgj-BMoAec9PI4Sqqx0G9qhq75h7izQN1rc_2OSxTmzpKTpGNWt88UsXQh2hJsJwdNQTRKjsvTHp_WV0eJh21TjS-KeCGQ==" method="post"><h2 style="margin-top:.6em">Escribe tu correo y recibe tu regalo</h2>
 <input type="email" name="EMAIL" required placeholder="tu@correo.com" autocomplete="email" aria-label="Tu correo">
 <label class="c"><input type="checkbox" id="ok"> Acepto recibir tu lección 1 y los correos de Inglés al Dormir. Puedo darme de baja cuando quiera.</label>
 <button class="btn" id="b" type="submit" disabled>Quiero mi lección 1</button>
-<p class="hint">Escribe tu correo, marca la casilla y recibirás el enlace en unos minutos. Si no llega, mira en spam o promociones.</p>
+<p class="hint">Escribe tu correo y marca la casilla: tu regalo se abre al momento en esta pantalla.</p>
 <p class="hint">Te escribimos desde <a href="mailto:inglesaldormir@nacremedia.com">inglesaldormir@nacremedia.com</a>.</p><div class="msg" id="m"></div></form>
 <div class="box"><p><b>Y después del regalo:</b> en los siguientes correos te contamos, sin prisa, cómo es «Tus primeras 1,000 frases»: 34 lecciones con audios para estudiar y para la cama. El regalo es tuyo aunque no compres nada.</p></div></main>
 <footer>Inglés al Dormir · Frases en inglés para hispanohablantes<br>Las voces y las ilustraciones de Inglés al Dormir están generadas por computadora.<br>Música del audio para dormir: «Relaxing Piano Music» de Kevin MacLeod (incompetech.com), licencia Creative Commons Atribución 4.0 (CC BY 4.0).<br><a href="privacidad.html">Aviso de privacidad</a> · <a href="privacidad.html#aviso-legal">Aviso legal y condiciones</a> · <a href="privacidad.html#baja">Darme de baja</a></footer><script>
@@ -50,7 +50,7 @@ footer{background:var(--ink);color:#e8e4f5;font-size:14px;padding:26px 22px;text
 var ENDPOINT=f.getAttribute("data-endpoint"),WORD=f.getAttribute("data-word");
 c.addEventListener("change",function(){b.disabled=!c.checked});
 f.addEventListener("submit",function(e){e.preventDefault();if(!c.checked)return;b.disabled=true;
-var go=function(){location.href="oferta-pack.html?guia="+encodeURIComponent(WORD)};
+var go=function(){location.href="regalo-"+WORD.toLowerCase()+".html"};
 if(ENDPOINT.indexOf("[")===0){m.style.display="block";m.textContent="Las inscripciones abren muy pronto. Vuelve en unos días.";b.disabled=false;return}
 var d=new URLSearchParams();d.set("EMAIL",f.EMAIL.value);d.set("email_address_check","");d.set("locale","es");d.set("html_type","simple");
 fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:d}).then(go,go)});})();
