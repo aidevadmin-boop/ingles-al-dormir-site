@@ -43,14 +43,14 @@ footer{background:var(--ink);color:#e8e4f5;font-size:14px;padding:26px 22px;text
 <input type="email" name="EMAIL" required placeholder="tu@correo.com" autocomplete="email" aria-label="Tu correo">
 <label class="c"><input type="checkbox" id="ok"> <span>Acepto los <a href="privacidad.html#aviso-legal" target="_blank" rel="noopener">términos y condiciones</a> y el <a href="privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
 <button class="btn" id="b" type="submit" disabled>Quiero mi lección 1</button>
-<p class="hint">Escribe tu correo y marca la casilla: tu regalo se abre al momento en esta pantalla.</p>
+<p class="hint">Escribe tu correo y marca la casilla: te mandamos tu regalo al correo.</p>
 <p class="hint">Te escribimos desde <a href="mailto:inglesaldormir@nacremedia.com">inglesaldormir@nacremedia.com</a>.</p><div class="msg" id="m"></div></form></main>
 <footer>Inglés al Dormir · Frases en inglés para hispanohablantes<br>Las voces y las ilustraciones de Inglés al Dormir están generadas por computadora.<br>Música del audio para dormir: «Relaxing Piano Music» de Kevin MacLeod (incompetech.com), licencia Creative Commons Atribución 4.0 (CC BY 4.0).<br><a href="privacidad.html">Aviso de privacidad</a> · <a href="privacidad.html#aviso-legal">Aviso legal y condiciones</a> · <a href="privacidad.html#baja">Darme de baja</a></footer><script>
 (function(){var f=document.getElementById("f"),c=document.getElementById("ok"),b=document.getElementById("b"),m=document.getElementById("m");
 var ENDPOINT=f.getAttribute("data-endpoint"),WORD=f.getAttribute("data-word");
 c.addEventListener("change",function(){b.disabled=!c.checked});
 f.addEventListener("submit",function(e){e.preventDefault();if(!c.checked)return;b.disabled=true;window.fbq&&fbq("track","Lead");
-var go=function(){location.href="regalo-"+WORD.toLowerCase()+".html"};
+var go=function(){location.href="oferta-pack.html?guia="+WORD};
 if(ENDPOINT.indexOf("[")===0){m.style.display="block";m.textContent="Las inscripciones abren muy pronto. Vuelve en unos días.";b.disabled=false;return}
 var d=new URLSearchParams();d.set("EMAIL",f.EMAIL.value);d.set("email_address_check","");d.set("locale","es");d.set("html_type","simple");
 fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:d}).then(go,go)});})();
