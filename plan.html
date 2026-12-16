@@ -35,7 +35,7 @@ footer{background:var(--ink);color:#e8e4f5;font-size:14px;padding:26px 22px;text
 .file audio{width:100%;margin:8px 0 0}.file .btn{margin:12px 0}.btn.alt{background:var(--mint)}
 .legal h2{margin-top:1.6em}.legal p,.legal li{line-height:1.6}
 .guide td:nth-child(2){color:var(--blue);font-weight:800}.guide td,.guide th{font-size:15px}
-.sign{margin-top:1.6em}</style></head><body>
+.sign{margin-top:1.6em}</style><link rel="canonical" href="https://ingles.nacremedia.com/plan.html"><meta property="og:title" content="Tu plan de 30 noches para empezar con el inglés · Inglés al Dormir"><meta property="og:description" content="Una página con casillas para marcar."><meta property="og:url" content="https://ingles.nacremedia.com/plan.html"><meta property="og:type" content="website"><meta property="og:image" content="https://ingles.nacremedia.com/og/ingles-al-dormir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_LA"><meta property="og:site_name" content="Inglés al Dormir"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tu plan de 30 noches para empezar con el inglés · Inglés al Dormir"><meta name="twitter:description" content="Una página con casillas para marcar."><meta name="twitter:image" content="https://ingles.nacremedia.com/og/ingles-al-dormir.jpg"></head><body>
 <header><small>INGLÉS AL DORMIR</small><br><span class="kicker">Regalo gratis · plan de 30 noches</span><h1>Tu plan de 30 noches para empezar con el inglés</h1><p>Una página con casillas para marcar.</p><img src="luna.jpg" alt="Luna con globo de diálogo que dice Hi"></header>
 <main class="wrap"><h2>Una escena que quizá conoces</h2><p>Cada enero te prometes estudiar inglés.</p><p>Y cada febrero, el curso sigue en el celular, sin abrir.</p><p>No te falta ganas. Te falta saber qué toca esta noche.</p>
 <h2>Lo que hay dentro</h2><ul><li><b>Una página con 30 noches</b> y una casilla para cada una.</li><li><b>Una lección por noche</b>, con noches de repaso entre medias.</li><li><b>Sin fecha límite:</b> si fallas una noche, sigues con la siguiente.</li></ul>
@@ -49,7 +49,7 @@ footer{background:var(--ink);color:#e8e4f5;font-size:14px;padding:26px 22px;text
 (function(){var f=document.getElementById("f"),c=document.getElementById("ok"),b=document.getElementById("b"),m=document.getElementById("m");
 var ENDPOINT=f.getAttribute("data-endpoint"),WORD=f.getAttribute("data-word");
 c.addEventListener("change",function(){b.disabled=!c.checked});
-f.addEventListener("submit",function(e){e.preventDefault();if(!c.checked)return;b.disabled=true;
+f.addEventListener("submit",function(e){e.preventDefault();if(!c.checked)return;b.disabled=true;window.fbq&&fbq("track","Lead");
 var go=function(){location.href="regalo-"+WORD.toLowerCase()+".html"};
 if(ENDPOINT.indexOf("[")===0){m.style.display="block";m.textContent="Las inscripciones abren muy pronto. Vuelve en unos días.";b.disabled=false;return}
 var d=new URLSearchParams();d.set("EMAIL",f.EMAIL.value);d.set("email_address_check","");d.set("locale","es");d.set("html_type","simple");
