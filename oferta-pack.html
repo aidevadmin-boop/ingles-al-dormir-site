@@ -79,6 +79,6 @@ footer{background:var(--ink);color:#e8e4f5;font-size:14px;padding:26px 22px;text
 var p=new URLSearchParams(location.search).get("guia");
 if(p&&G[p.toUpperCase()]){var g=G[p.toUpperCase()],b=document.getElementById("paso");b.style.display="block";
 b.textContent="Paso 2 de 3 · Estamos preparando tu regalo. Mientras, mira esto (1 minuto).";
-var sk=document.getElementById("skip");if(sk)sk.href="regalo-"+p.toLowerCase()+".html";
+var sk=document.getElementById("skip");if(sk)sk.href="regalo-"+p.toLowerCase()+".html?paso=3";
 document.getElementById("h1").textContent="El Método Espía"}})();
 </script></body></html>
